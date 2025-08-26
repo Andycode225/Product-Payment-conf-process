@@ -1,0 +1,162 @@
+# Cursor Rules for Product Payment Configuration Process
+
+## Project Overview
+This repository contains proposals and configurations for payment processing systems. All code and documentation should prioritize security, compliance, and clarity.
+
+## General Coding Standards
+
+### Code Quality
+- Write clean, readable, and self-documenting code
+- Use meaningful variable and function names
+- Follow DRY (Don't Repeat Yourself) principles
+- Implement proper error handling and logging
+- Add comprehensive comments for complex business logic
+- Use consistent indentation (2 spaces for web files, 4 for Python)
+
+### Security Best Practices (Critical for Payment Systems)
+- Never hardcode API keys, secrets, or credentials
+- Use environment variables for sensitive configuration
+- Implement input validation and sanitization
+- Follow PCI DSS compliance guidelines where applicable
+- Use HTTPS for all external communications
+- Implement proper authentication and authorization
+- Log security events without exposing sensitive data
+- Use secure random number generation for tokens/IDs
+
+### Testing Requirements
+- Write unit tests for all business logic
+- Include integration tests for payment workflows
+- Test error scenarios and edge cases
+- Validate input sanitization and security measures
+- Mock external payment services in tests
+
+## Language-Specific Guidelines
+
+### JavaScript/TypeScript
+- Use TypeScript for type safety in payment operations
+- Prefer `const` and `let` over `var`
+- Use async/await over promises when possible
+- Implement proper error boundaries in React components
+- Use ESLint and Prettier for code formatting
+- Validate all monetary calculations with decimal.js or similar
+
+### Python
+- Follow PEP 8 style guidelines
+- Use type hints for function signatures
+- Use virtual environments for dependency management
+- Implement proper exception handling
+- Use logging instead of print statements
+- Validate financial calculations with decimal.Decimal
+
+### Java
+- Follow Oracle Java coding conventions
+- Use meaningful package names
+- Implement proper exception handling
+- Use BigDecimal for monetary calculations
+- Follow dependency injection patterns
+- Use proper logging frameworks (SLF4J/Logback)
+
+## Payment-Specific Guidelines
+
+### Data Handling
+- Never log credit card numbers or CVV codes
+- Use tokenization for sensitive payment data
+- Implement data retention policies
+- Follow regional compliance requirements (PCI DSS, GDPR, etc.)
+- Use secure data transmission protocols
+
+### API Design
+- Use RESTful principles for payment APIs
+- Implement proper HTTP status codes
+- Use idempotency keys for payment operations
+- Implement rate limiting and throttling
+- Version APIs appropriately
+- Use webhook signatures for callback verification
+
+### Financial Operations
+- Always use decimal types for monetary values
+- Implement proper rounding rules
+- Validate currency codes (ISO 4217)
+- Handle timezone considerations for transactions
+- Implement transaction rollback mechanisms
+- Use database transactions for financial operations
+
+## Documentation Standards
+
+### Code Documentation
+- Document all public APIs and interfaces
+- Include examples for complex payment flows
+- Document configuration parameters
+- Maintain API documentation (OpenAPI/Swagger)
+- Include security considerations in documentation
+
+### Business Logic Documentation
+- Document payment flow diagrams
+- Include compliance requirements
+- Document error handling procedures
+- Maintain runbooks for common operations
+- Document disaster recovery procedures
+
+## File Organization
+
+### Directory Structure
+```
+/
+├── docs/           # Documentation and proposals
+├── src/           # Source code
+├── tests/         # Test files
+├── config/        # Configuration files
+├── scripts/       # Utility scripts
+└── schemas/       # Data schemas and validation
+```
+
+### Naming Conventions
+- Use kebab-case for file names
+- Use PascalCase for class names
+- Use camelCase for function and variable names
+- Use UPPER_CASE for constants
+- Prefix payment-related files with 'payment-' or 'pay-'
+
+## Git Practices
+
+### Commit Messages
+- Use conventional commit format
+- Include ticket numbers where applicable
+- Be specific about payment-related changes
+- Use imperative mood ("Add" not "Added")
+
+### Branching
+- Use feature branches for new development
+- Prefix payment features with 'payment/'
+- Use semantic versioning for releases
+- Require code review for payment-critical changes
+
+## Performance Considerations
+- Optimize database queries for payment lookups
+- Implement caching for rate and fee calculations
+- Use connection pooling for external payment APIs
+- Monitor and log payment processing times
+- Implement circuit breakers for external services
+
+## Monitoring and Logging
+- Log all payment attempts and results
+- Monitor payment success/failure rates
+- Track response times for payment operations
+- Implement alerting for payment failures
+- Use structured logging (JSON format preferred)
+
+## Compliance and Audit
+- Maintain audit trails for all payment operations
+- Implement proper data backup and recovery
+- Follow change management procedures
+- Document all configuration changes
+- Maintain compliance documentation
+
+## External Integrations
+- Use official SDKs when available
+- Implement proper retry logic with exponential backoff
+- Validate webhook signatures
+- Handle API versioning gracefully
+- Maintain test/sandbox environments
+
+Remember: Payment systems require extra attention to security, compliance, and reliability. When in doubt, prioritize security over convenience.
